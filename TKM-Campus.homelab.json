@@ -1,0 +1,3247 @@
+{
+  "schemaVersion": 3,
+  "meta": {
+    "title": "TKM  /  Mạng campus",
+    "labels": [
+      "Tòa A • Tòa B • Tòa C • KTX",
+      "Cisco Packet Tracer"
+    ]
+  },
+  "theme": "dark",
+  "vlans": [
+    {
+      "id": "vt",
+      "name": "ISP Viettel",
+      "color": "#51C8FA"
+    },
+    {
+      "id": "vn",
+      "name": "ISP VNPT",
+      "color": "#A79BFF"
+    },
+    {
+      "id": "out1",
+      "name": "EDGE01 ↔ FW01",
+      "color": "#43D5BF"
+    },
+    {
+      "id": "out2",
+      "name": "EDGE02 ↔ FW02",
+      "color": "#ACCC70"
+    },
+    {
+      "id": "in1",
+      "name": "FW01 ↔ CORE01",
+      "color": "#F5B552"
+    },
+    {
+      "id": "in2",
+      "name": "FW02 ↔ CORE02",
+      "color": "#F295AC"
+    },
+    {
+      "id": "dmz",
+      "name": "DMZ",
+      "color": "#FF8662"
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "title",
+      "id": "title",
+      "x": 120,
+      "y": 90,
+      "w": 900
+    },
+    {
+      "kind": "vlanTable",
+      "id": "transit",
+      "x": 120,
+      "y": 310,
+      "w": 840,
+      "title": "Các đoạn mạng có địa chỉ IP"
+    },
+    {
+      "kind": "note",
+      "id": "info-read",
+      "x": 120,
+      "y": 850,
+      "w": 840,
+      "size": 20,
+      "boxed": true,
+      "text": "Quy ước đấu nối\nP1, P2… là nhãn cổng trên sơ đồ.\nChưa gán VLAN ID, tốc độ hoặc số cổng vật lý.\nCác đường song song biểu diễn kết nối vật lý,\nkhông thể hiện trạng thái STP."
+    },
+    {
+      "kind": "area",
+      "id": "area-border",
+      "x": 2530,
+      "y": 45,
+      "w": 2140,
+      "h": 1090,
+      "name": "01   /   Kết nối Internet",
+      "note": "Hai nhánh WAN • Viettel và VNPT",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "area",
+      "id": "area-dmz",
+      "x": 1030,
+      "y": 670,
+      "w": 1400,
+      "h": 625,
+      "name": "02   /   DMZ",
+      "note": "Ba máy chủ dịch vụ công khai",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "area",
+      "id": "area-svc",
+      "x": 4780,
+      "y": 670,
+      "w": 1480,
+      "h": 625,
+      "name": "03   /   Cụm dịch vụ nội bộ",
+      "note": "Xác thực và điều khiển mạng không dây",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "area",
+      "id": "area-core",
+      "x": 2460,
+      "y": 1210,
+      "w": 2280,
+      "h": 440,
+      "name": "04   /   Mạng lõi",
+      "note": "Hai router CORE kết nối đến cả bốn khu",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "internet",
+      "id": "internet",
+      "x": 3420,
+      "y": 145,
+      "w": 360,
+      "name": "Internet",
+      "note": "Cloud-PT-Empty",
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "VT",
+          "untagged": "vt"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "VN",
+          "untagged": "vn"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "vt",
+      "name": "ISP-VIETTEL",
+      "role": "isp",
+      "type": "ISP",
+      "model": "Cisco 2901",
+      "x": 2740,
+      "y": 365,
+      "w": 440,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "INTERNET",
+          "untagged": "vt"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "EDGE01",
+          "untagged": "vt"
+        }
+      ],
+      "showPortRow": true,
+      "vlan": "vt",
+      "ip": "8.8.8.1",
+      "fields": [
+        {
+          "name": "EDGE",
+          "value": "203.113.10.1",
+          "show": true
+        }
+      ],
+      "notes": "Internet  ·  8.8.8.1\nEDGE  ·  203.113.10.1"
+    },
+    {
+      "kind": "device",
+      "id": "edge01",
+      "name": "EDGE01",
+      "role": "firewall",
+      "type": "Router biên",
+      "model": "Cisco 2901",
+      "x": 2740,
+      "y": 610,
+      "w": 440,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "VT",
+          "untagged": "vt"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "FW01",
+          "untagged": "out1"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "203.113.10.2",
+      "fields": [
+        {
+          "name": "FW",
+          "value": "172.16.0.1",
+          "show": true
+        }
+      ],
+      "notes": "ISP  ·  203.113.10.2\nFW  ·  172.16.0.1"
+    },
+    {
+      "kind": "device",
+      "id": "fw01",
+      "name": "FW01",
+      "role": "firewall",
+      "type": "Firewall",
+      "model": "Cisco ASA 5506-X",
+      "x": 2725,
+      "y": 850,
+      "w": 470,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "EDGE01",
+          "untagged": "out1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE01",
+          "untagged": "in1"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "DMZ",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "172.16.0.2",
+      "fields": [
+        {
+          "name": "CORE",
+          "value": "172.16.1.1",
+          "show": true
+        },
+        {
+          "name": "DMZ",
+          "value": "172.16.50.2",
+          "show": true
+        }
+      ],
+      "notes": "EDGE  ·  172.16.0.2\nCORE  ·  172.16.1.1\nDMZ  ·  172.16.50.2"
+    },
+    {
+      "kind": "device",
+      "id": "core01",
+      "name": "CORE01",
+      "role": "firewall",
+      "type": "Core router",
+      "model": "Cisco 2901",
+      "x": 2545,
+      "y": 1330,
+      "w": 830,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "FW01",
+          "untagged": "in1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "SVC"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p7",
+          "label": "P7",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p8",
+          "label": "P8",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p9",
+          "label": "P9",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p10",
+          "label": "P10",
+          "type": "other",
+          "short": "K2"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "172.16.1.2",
+      "fields": [],
+      "notes": "FW  ·  172.16.1.2"
+    },
+    {
+      "kind": "device",
+      "id": "vn",
+      "name": "ISP-VNPT",
+      "role": "isp",
+      "type": "ISP",
+      "model": "Cisco 2901",
+      "x": 4020,
+      "y": 365,
+      "w": 440,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "INTERNET",
+          "untagged": "vn"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "EDGE02",
+          "untagged": "vn"
+        }
+      ],
+      "showPortRow": true,
+      "vlan": "vn",
+      "ip": "8.8.4.1",
+      "fields": [
+        {
+          "name": "EDGE",
+          "value": "203.113.20.1",
+          "show": true
+        }
+      ],
+      "notes": "Internet  ·  8.8.4.1\nEDGE  ·  203.113.20.1"
+    },
+    {
+      "kind": "device",
+      "id": "edge02",
+      "name": "EDGE02",
+      "role": "firewall",
+      "type": "Router biên",
+      "model": "Cisco 2901",
+      "x": 4020,
+      "y": 610,
+      "w": 440,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "VN",
+          "untagged": "vn"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "FW02",
+          "untagged": "out2"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "203.113.20.2",
+      "fields": [
+        {
+          "name": "FW",
+          "value": "172.16.0.5",
+          "show": true
+        }
+      ],
+      "notes": "ISP  ·  203.113.20.2\nFW  ·  172.16.0.5"
+    },
+    {
+      "kind": "device",
+      "id": "fw02",
+      "name": "FW02",
+      "role": "firewall",
+      "type": "Firewall",
+      "model": "Cisco ASA 5506-X",
+      "x": 4005,
+      "y": 850,
+      "w": 470,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "EDGE02",
+          "untagged": "out2"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02",
+          "untagged": "in2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "DMZ",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "172.16.0.6",
+      "fields": [
+        {
+          "name": "CORE",
+          "value": "172.16.1.5",
+          "show": true
+        },
+        {
+          "name": "DMZ",
+          "value": "172.16.50.3",
+          "show": true
+        }
+      ],
+      "notes": "EDGE  ·  172.16.0.6\nCORE  ·  172.16.1.5\nDMZ  ·  172.16.50.3"
+    },
+    {
+      "kind": "device",
+      "id": "core02",
+      "name": "CORE02",
+      "role": "firewall",
+      "type": "Core router",
+      "model": "Cisco 2901",
+      "x": 3825,
+      "y": 1330,
+      "w": 830,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "FW02",
+          "untagged": "in2"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "SVC"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p7",
+          "label": "P7",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p8",
+          "label": "P8",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p9",
+          "label": "P9",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p10",
+          "label": "P10",
+          "type": "other",
+          "short": "K2"
+        }
+      ],
+      "showPortRow": true,
+      "ip": "172.16.1.6",
+      "fields": [],
+      "notes": "FW  ·  172.16.1.6"
+    },
+    {
+      "kind": "device",
+      "id": "dmz",
+      "name": "SW-DMZ",
+      "role": "switch",
+      "type": "DMZ",
+      "model": "Cisco 2960-24TT",
+      "x": 1500,
+      "y": 803,
+      "w": 460,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "FW01",
+          "untagged": "dmz"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "FW02",
+          "untagged": "dmz"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "WEB",
+          "untagged": "dmz"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "LMS",
+          "untagged": "dmz"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "LIB",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": true,
+      "vlan": "dmz"
+    },
+    {
+      "kind": "device",
+      "id": "svc",
+      "name": "Switch1",
+      "role": "switch",
+      "type": "Dịch vụ",
+      "model": "Cisco 2960-24TT",
+      "x": 5290,
+      "y": 803,
+      "w": 460,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "RAD"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "WLC"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "SRV0"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "web",
+      "name": "Web Portal Server",
+      "role": "server",
+      "type": "Server",
+      "model": "Server-PT",
+      "x": 1085,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "DMZ",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": false,
+      "vlan": "dmz"
+    },
+    {
+      "kind": "device",
+      "id": "lms",
+      "name": "LMS Server",
+      "role": "server",
+      "type": "Server",
+      "model": "Server-PT",
+      "x": 1535,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "DMZ",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": false,
+      "vlan": "dmz"
+    },
+    {
+      "kind": "device",
+      "id": "lib",
+      "name": "Digital Library",
+      "role": "server",
+      "type": "Server",
+      "model": "Server-PT",
+      "x": 1985,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "DMZ",
+          "untagged": "dmz"
+        }
+      ],
+      "showPortRow": false,
+      "vlan": "dmz"
+    },
+    {
+      "kind": "device",
+      "id": "rad",
+      "name": "RADIUS Server",
+      "role": "server",
+      "type": "Server",
+      "model": "Server-PT",
+      "x": 4845,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "SVC"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "wlc",
+      "name": "Wireless LAN Controller0",
+      "role": "other",
+      "type": "WLC",
+      "model": "WLC-PT",
+      "x": 5325,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "SVC"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "srv0",
+      "name": "Server0",
+      "role": "server",
+      "type": "Server",
+      "model": "Server-PT",
+      "x": 5805,
+      "y": 1070,
+      "w": 390,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "SVC"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "note",
+      "id": "info-wifi",
+      "x": 6400,
+      "y": 830,
+      "w": 740,
+      "size": 20,
+      "boxed": true,
+      "text": "Wi-Fi campus\n4 AP có đường nối đến switch access.\nAP2 nằm riêng trên ảnh gốc.\nChưa xác định cổng kết nối của AP2."
+    },
+    {
+      "kind": "area",
+      "id": "area-a",
+      "x": 80,
+      "y": 1850,
+      "w": 2180,
+      "h": 1060,
+      "name": "Tòa A",
+      "note": "Hành chính và quản trị",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "device",
+      "id": "a1",
+      "name": "Dist-Tòa A1",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 335,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACA1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACA2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACA3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACA4"
+        },
+        {
+          "id": "p7",
+          "label": "P7",
+          "type": "other",
+          "short": "ACA5"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "a2",
+      "name": "Dist-Tòa A2",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 1425,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACA1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACA2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACA3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACA4"
+        },
+        {
+          "id": "p7",
+          "label": "P7",
+          "type": "other",
+          "short": "ACA5"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "aca1",
+      "name": "AC-Hành chính",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 148,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-HC"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-hc",
+      "name": "PC-HC",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 148,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACA1"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "aca2",
+      "name": "AC-Ban Giám hiệu",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 568,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-BGH"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-bgh",
+      "name": "PC-BGH",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 568,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACA2"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "aca3",
+      "name": "AC-Wifi A",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 988,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "AP4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "ap4",
+      "name": "Light Weight Access Point4",
+      "role": "ap",
+      "type": "Wi-Fi",
+      "model": "LAP-PT",
+      "x": 988,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACA3"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "aca4",
+      "name": "AC-Camera & Giám sát A",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 1408,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "CAM-A"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "cam-a",
+      "name": "Cam A",
+      "role": "other",
+      "type": "Camera",
+      "model": "Webcam",
+      "x": 1408,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACA4"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "aca5",
+      "name": "AC-Quản trị A",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 1828,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "A1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "A2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-QTA"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-qta",
+      "name": "PC-QTA",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 1828,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACA5"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "area",
+      "id": "area-b",
+      "x": 2350,
+      "y": 1850,
+      "w": 1760,
+      "h": 1060,
+      "name": "Tòa B",
+      "note": "Sinh viên và phòng thực hành",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "device",
+      "id": "b1",
+      "name": "Dist-Tòa B1",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 2500,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACB1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACB2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACB3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACB4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "b2",
+      "name": "Dist-Tòa B2",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 3380,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACB1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACB2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACB3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACB4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "acb1",
+      "name": "AC-Sinh viên B",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 2418,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "AP1"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "ap1",
+      "name": "Light Weight Access Point1",
+      "role": "ap",
+      "type": "Wi-Fi",
+      "model": "LAP-PT",
+      "x": 2418,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACB1"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acb2",
+      "name": "AC-Phòng thực hành",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 2838,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-TH"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-th",
+      "name": "PC-TH",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 2838,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACB2"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acb3",
+      "name": "AC-Camera & Giám sát B",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 3258,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "CAM-B"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "cam-b",
+      "name": "Cam B",
+      "role": "other",
+      "type": "Camera",
+      "model": "Webcam",
+      "x": 3258,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACB3"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acb4",
+      "name": "AC-Quản trị B",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 3678,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "B1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "B2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-QTB"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-qtb",
+      "name": "PC-QTB",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 3678,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACB4"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "area",
+      "id": "area-c",
+      "x": 4200,
+      "y": 1850,
+      "w": 1760,
+      "h": 1060,
+      "name": "Tòa C",
+      "note": "Wi-Fi, phòng lab và người dùng",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "device",
+      "id": "c1",
+      "name": "Dist-C1",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 4350,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACC1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACC2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACC3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACC4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "c2",
+      "name": "Dist-C2",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 5230,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACC1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACC2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACC3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACC4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "acc1",
+      "name": "Switch0",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 4268,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "AP0"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "ap0",
+      "name": "Light Weight Access Point0",
+      "role": "ap",
+      "type": "Wi-Fi",
+      "model": "LAP-PT",
+      "x": 4268,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACC1"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acc2",
+      "name": "AC-LAB C",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 4688,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-LAB"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-lab",
+      "name": "PC-LAB",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 4688,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACC2"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acc3",
+      "name": "AC-USER C",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 5108,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-USER"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-user",
+      "name": "PC-USER",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 5108,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACC3"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "acc4",
+      "name": "AC-CAM C",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 5528,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "C1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "C2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-CAM"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-cam",
+      "name": "PC-CAM",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 5528,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACC4"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "area",
+      "id": "area-k",
+      "x": 6050,
+      "y": 1850,
+      "w": 1760,
+      "h": 1060,
+      "name": "Ký túc xá",
+      "note": "Sinh viên, quản lý và camera",
+      "place": "other",
+      "dashed": false
+    },
+    {
+      "kind": "device",
+      "id": "k1",
+      "name": "Dist-KTX1",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 6200,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACK1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACK2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACK3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACK4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "k2",
+      "name": "Dist-KTX2",
+      "role": "switch",
+      "type": "Distribution",
+      "model": "Cisco 3560-24PS",
+      "x": 7080,
+      "y": 1980,
+      "w": 580,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "CORE01"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "CORE02"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "ACK1"
+        },
+        {
+          "id": "p4",
+          "label": "P4",
+          "type": "other",
+          "short": "ACK2"
+        },
+        {
+          "id": "p5",
+          "label": "P5",
+          "type": "other",
+          "short": "ACK3"
+        },
+        {
+          "id": "p6",
+          "label": "P6",
+          "type": "other",
+          "short": "ACK4"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "ack1",
+      "name": "Switch2",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 6118,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "K2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "AP3"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "ap3",
+      "name": "Light Weight Access Point3",
+      "role": "ap",
+      "type": "Wi-Fi",
+      "model": "LAP-PT",
+      "x": 6118,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACK1"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "ack2",
+      "name": "AC-SV KTX",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 6538,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "K2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-SVKTX"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-svktx",
+      "name": "PC-SVKTX",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 6538,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACK2"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "ack3",
+      "name": "AC-QL KTX",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 6958,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "K2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-QL-KTX"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-ql-ktx",
+      "name": "PC-QL-KTX",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 6958,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACK3"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "ack4",
+      "name": "AC-CAM KTX",
+      "role": "switch",
+      "type": "Access",
+      "model": "Cisco 2960-24TT",
+      "x": 7378,
+      "y": 2380,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "K1"
+        },
+        {
+          "id": "p2",
+          "label": "P2",
+          "type": "other",
+          "short": "K2"
+        },
+        {
+          "id": "p3",
+          "label": "P3",
+          "type": "other",
+          "short": "PC-CAMKTX"
+        }
+      ],
+      "showPortRow": true
+    },
+    {
+      "kind": "device",
+      "id": "pc-camktx",
+      "name": "PC-CAMKTX",
+      "role": "workstation",
+      "type": "PC",
+      "model": "PC-PT",
+      "x": 7378,
+      "y": 2720,
+      "w": 365,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "P1",
+          "type": "other",
+          "short": "ACK4"
+        }
+      ],
+      "showPortRow": false
+    },
+    {
+      "kind": "device",
+      "id": "ap2",
+      "name": "Light Weight Access Point2",
+      "role": "ap",
+      "type": "Wi-Fi",
+      "model": "LAP-PT",
+      "x": 6555,
+      "y": 1150,
+      "w": 430,
+      "ports": [],
+      "showPortRow": false,
+      "notes": "Ảnh Packet Tracer đặt AP2 gần tòa B, chưa thấy đường nối."
+    }
+  ],
+  "links": [
+    {
+      "id": "internet-vt",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "internet",
+        "port": "p1"
+      },
+      "b": {
+        "node": "vt",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "vt-edge01",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "vt",
+        "port": "p2"
+      },
+      "b": {
+        "node": "edge01",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "edge01-fw01",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "edge01",
+        "port": "p2"
+      },
+      "b": {
+        "node": "fw01",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "fw01-core01",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "fw01",
+        "port": "p2"
+      },
+      "b": {
+        "node": "core01",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "internet-vn",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "internet",
+        "port": "p2"
+      },
+      "b": {
+        "node": "vn",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "vn-edge02",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "vn",
+        "port": "p2"
+      },
+      "b": {
+        "node": "edge02",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "edge02-fw02",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "edge02",
+        "port": "p2"
+      },
+      "b": {
+        "node": "fw02",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "fw02-core02",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "fw02",
+        "port": "p2"
+      },
+      "b": {
+        "node": "core02",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "fw01-dmz",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "fw01",
+        "port": "p3"
+      },
+      "b": {
+        "node": "dmz",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core01-svc",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p2"
+      },
+      "b": {
+        "node": "svc",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "fw02-dmz",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "fw02",
+        "port": "p3"
+      },
+      "b": {
+        "node": "dmz",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "core02-svc",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p2"
+      },
+      "b": {
+        "node": "svc",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "dmz-web",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "dmz",
+        "port": "p3"
+      },
+      "b": {
+        "node": "web",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "dmz-lms",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "dmz",
+        "port": "p4"
+      },
+      "b": {
+        "node": "lms",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "dmz-lib",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "dmz",
+        "port": "p5"
+      },
+      "b": {
+        "node": "lib",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "svc-rad",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "svc",
+        "port": "p3"
+      },
+      "b": {
+        "node": "rad",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "svc-wlc",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "svc",
+        "port": "p4"
+      },
+      "b": {
+        "node": "wlc",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "svc-srv0",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "svc",
+        "port": "p5"
+      },
+      "b": {
+        "node": "srv0",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core01-a1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p3"
+      },
+      "b": {
+        "node": "a1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-a1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p3"
+      },
+      "b": {
+        "node": "a1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "core01-a2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p4"
+      },
+      "b": {
+        "node": "a2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-a2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p4"
+      },
+      "b": {
+        "node": "a2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "a1-aca1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "aca1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a2-aca1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "aca1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "aca1-pc-hc",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "aca1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-hc",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a1-aca2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a1",
+        "port": "p4"
+      },
+      "b": {
+        "node": "aca2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a2-aca2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a2",
+        "port": "p4"
+      },
+      "b": {
+        "node": "aca2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "aca2-pc-bgh",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "aca2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-bgh",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a1-aca3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a1",
+        "port": "p5"
+      },
+      "b": {
+        "node": "aca3",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a2-aca3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a2",
+        "port": "p5"
+      },
+      "b": {
+        "node": "aca3",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "aca3-ap4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "aca3",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ap4",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a1-aca4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a1",
+        "port": "p6"
+      },
+      "b": {
+        "node": "aca4",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a2-aca4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a2",
+        "port": "p6"
+      },
+      "b": {
+        "node": "aca4",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "aca4-cam-a",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "aca4",
+        "port": "p3"
+      },
+      "b": {
+        "node": "cam-a",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a1-aca5",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a1",
+        "port": "p7"
+      },
+      "b": {
+        "node": "aca5",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "a2-aca5",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "a2",
+        "port": "p7"
+      },
+      "b": {
+        "node": "aca5",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "aca5-pc-qta",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "aca5",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-qta",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core01-b1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p5"
+      },
+      "b": {
+        "node": "b1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-b1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p5"
+      },
+      "b": {
+        "node": "b1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "core01-b2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p6"
+      },
+      "b": {
+        "node": "b2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-b2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p6"
+      },
+      "b": {
+        "node": "b2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "b1-acb1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "acb1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b2-acb1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "acb1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acb1-ap1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acb1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ap1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b1-acb2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b1",
+        "port": "p4"
+      },
+      "b": {
+        "node": "acb2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b2-acb2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b2",
+        "port": "p4"
+      },
+      "b": {
+        "node": "acb2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acb2-pc-th",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acb2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-th",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b1-acb3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b1",
+        "port": "p5"
+      },
+      "b": {
+        "node": "acb3",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b2-acb3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b2",
+        "port": "p5"
+      },
+      "b": {
+        "node": "acb3",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acb3-cam-b",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acb3",
+        "port": "p3"
+      },
+      "b": {
+        "node": "cam-b",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b1-acb4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b1",
+        "port": "p6"
+      },
+      "b": {
+        "node": "acb4",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "b2-acb4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "b2",
+        "port": "p6"
+      },
+      "b": {
+        "node": "acb4",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acb4-pc-qtb",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acb4",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-qtb",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core01-c1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p7"
+      },
+      "b": {
+        "node": "c1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-c1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p7"
+      },
+      "b": {
+        "node": "c1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "core01-c2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p8"
+      },
+      "b": {
+        "node": "c2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-c2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p8"
+      },
+      "b": {
+        "node": "c2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "c1-acc1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "acc1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c2-acc1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "acc1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acc1-ap0",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acc1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ap0",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c1-acc2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c1",
+        "port": "p4"
+      },
+      "b": {
+        "node": "acc2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c2-acc2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c2",
+        "port": "p4"
+      },
+      "b": {
+        "node": "acc2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acc2-pc-lab",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acc2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-lab",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c1-acc3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c1",
+        "port": "p5"
+      },
+      "b": {
+        "node": "acc3",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c2-acc3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c2",
+        "port": "p5"
+      },
+      "b": {
+        "node": "acc3",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acc3-pc-user",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acc3",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-user",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c1-acc4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c1",
+        "port": "p6"
+      },
+      "b": {
+        "node": "acc4",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "c2-acc4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "c2",
+        "port": "p6"
+      },
+      "b": {
+        "node": "acc4",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "acc4-pc-cam",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "acc4",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-cam",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core01-k1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p9"
+      },
+      "b": {
+        "node": "k1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-k1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p9"
+      },
+      "b": {
+        "node": "k1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "core01-k2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core01",
+        "port": "p10"
+      },
+      "b": {
+        "node": "k2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "core02-k2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "core02",
+        "port": "p10"
+      },
+      "b": {
+        "node": "k2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "k1-ack1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ack1",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k2-ack1",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ack1",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "ack1-ap3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "ack1",
+        "port": "p3"
+      },
+      "b": {
+        "node": "ap3",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k1-ack2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k1",
+        "port": "p4"
+      },
+      "b": {
+        "node": "ack2",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k2-ack2",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k2",
+        "port": "p4"
+      },
+      "b": {
+        "node": "ack2",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "ack2-pc-svktx",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "ack2",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-svktx",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k1-ack3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k1",
+        "port": "p5"
+      },
+      "b": {
+        "node": "ack3",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k2-ack3",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k2",
+        "port": "p5"
+      },
+      "b": {
+        "node": "ack3",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "ack3-pc-ql-ktx",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "ack3",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-ql-ktx",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k1-ack4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k1",
+        "port": "p6"
+      },
+      "b": {
+        "node": "ack4",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "k2-ack4",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "k2",
+        "port": "p6"
+      },
+      "b": {
+        "node": "ack4",
+        "port": "p2"
+      }
+    },
+    {
+      "id": "ack4-pc-camktx",
+      "kind": "cable",
+      "speed": "",
+      "a": {
+        "node": "ack4",
+        "port": "p3"
+      },
+      "b": {
+        "node": "pc-camktx",
+        "port": "p1"
+      }
+    }
+  ]
+}
